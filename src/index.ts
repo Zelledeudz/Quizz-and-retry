@@ -1,5 +1,9 @@
-function saluer(prenom: string): string {
-  return `Bonjour ${prenom} !`;
-}
+import { loadQuestions } from "./questions-api.ts";
 
-console.log(saluer("Thomas"));
+try {
+  const questions = await loadQuestions();
+  console.dir(questions, { depth: null });
+} catch (error) {
+  console.error(error instanceof Error ? error.message : error);
+  process.exitCode = 1;
+}

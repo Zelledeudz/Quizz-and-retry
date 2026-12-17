@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quizz and Retry</title>
+  </head>
+
+  <body>
+    <main class="card">
+      <h1>Quizz and Retry</h1>
+
+      <!-- TypeScript met à jour la progression et le titre pendant la partie. -->
+      <p id="progress"></p>
+      <h2 id="question" tabindex="-1">Prêt à jouer ?</h2>
+
+      <!-- TypeScript masque les réglages pendant la manche. -->
+      <fieldset id="quiz-settings">
+        <legend>Réglages de la partie</legend>
+
+        <!-- Le texte est affiché au joueur. La valeur est envoyée à l’API. -->
+        <label for="category">Catégorie</label>
+        <select id="category" name="category">
+          <option value="tv_cinema" selected>Cinéma et télévision</option>
+          <option value="culture_generale">Culture générale</option>
+          <option value="jeux_videos">Jeux vidéo</option>
+          <option value="science">Sciences</option>
+        </select>
+
+        <label for="difficulty">Difficulté</label>
+        <select id="difficulty" name="difficulty">
+          <option value="facile" selected>Facile</option>
+          <option value="normal">Moyenne</option>
+          <option value="difficile">Difficile</option>
+        </select>
+      </fieldset>
+
+      <!-- TypeScript ajoute les boutons de réponse à chaque question. -->
+      <div id="choices" class="choices"></div>
+      <p id="feedback" role="status"></p>
+
+      <div class="actions">
+        <button id="start" type="button">Jouer</button>
+        <button id="next" type="button" hidden>Question suivante</button>
+        <button id="retry" type="button" hidden>Retenter mes erreurs</button>
+      </div>
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
